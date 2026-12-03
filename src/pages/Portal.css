@@ -1,0 +1,117 @@
+.portal-page {
+  padding: var(--space-12) 0 var(--space-20);
+}
+
+.portal-tabs {
+  display: flex;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--border-light);
+  margin: var(--space-8) 0 var(--space-6);
+  overflow-x: auto;
+}
+
+.portal-tab {
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--text-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.portal-tab--active {
+  color: var(--text-primary);
+  border-bottom-color: var(--accent-navy);
+}
+
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5);
+}
+
+.portal-card {
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-surface);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.portal-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-light);
+}
+
+/* 5-Stage Production Tracker */
+.order-timeline {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.order-stage {
+  border-top: 2px solid var(--border-light);
+  padding-top: var(--space-2);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.order-stage--done {
+  border-top-color: var(--status-success);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.order-stage--current {
+  border-top-color: var(--accent-gold);
+  color: var(--accent-navy);
+  font-weight: 600;
+}
+
+/* Checkout Layout */
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+  align-items: start;
+}
+
+.checkout-panel {
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-surface);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.checkout-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+@media (max-width: 900px) {
+  .portal-grid,
+  .checkout-grid {
+    grid-template-columns: 1fr;
+  }
+  .order-timeline {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .checkout-row-2 {
+    grid-template-columns: 1fr;
+  }
+}

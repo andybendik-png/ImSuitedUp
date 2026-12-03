@@ -1,0 +1,84 @@
+:root {
+  /* Colors — Scandinavian Luxury Minimalism */
+  --bg-primary: #F8F7F4;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFEDE8;
+  --bg-dark: #141619;
+  --bg-dark-elevated: #1D2025;
+
+  --text-primary: #181818;
+  --text-secondary: #5C5B57;
+  --text-muted: #8E8C86;
+  --text-inverse: #F8F7F4;
+
+  --border-light: #E2DFD9;
+  --border-strong: #C9C5BC;
+  --border-dark: #2C3037;
+
+  --accent-navy: #1E2A3A;
+  --accent-navy-hover: #2A3A50;
+  --accent-gold: #A68B5B;
+  --accent-gold-soft: rgba(166, 139, 91, 0.14);
+
+  --status-success: #2F5D46;
+  --status-success-bg: #EBF3EE;
+  --status-error: #8C2D2D;
+  --status-error-bg: #F7ECEC;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Type Scale */
+  --text-micro: 0.6875rem;   /* 11px */
+  --text-xs: 0.75rem;        /* 12px */
+  --text-sm: 0.875rem;       /* 14px */
+  --text-base: 1rem;         /* 16px */
+  --text-lg: 1.125rem;       /* 18px */
+  --text-xl: 1.375rem;       /* 22px */
+  --text-2xl: 1.875rem;      /* 30px */
+  --text-3xl: 2.625rem;      /* 42px */
+  --text-4xl: 3.75rem;       /* 60px */
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Layout */
+  --container-max: 1380px;
+  --navbar-height: 72px;
+
+  /* Radii — Sharp architectural corners */
+  --radius-none: 0px;
+  --radius-input: 2px;
+  --radius-round: 50%;
+
+  /* Shadows — restrained editorial depth */
+  --shadow-sm: 0 2px 8px rgba(20, 22, 25, 0.05);
+  --shadow-md: 0 8px 28px rgba(20, 22, 25, 0.08);
+  --shadow-lg: 0 20px 50px rgba(20, 22, 25, 0.14);
+
+  /* Motion */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-luxury);
+  --transition-base: 280ms var(--ease-luxury);
+  --transition-slow: 450ms var(--ease-luxury);
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-navbar: 100;
+  --z-drawer: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+}

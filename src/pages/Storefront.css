@@ -1,0 +1,339 @@
+/* Editorial Hero */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  background: linear-gradient(135deg, #12151A 0%, #1C232E 52%, #141619 100%);
+  color: var(--text-inverse);
+  display: flex;
+  align-items: center;
+  padding: calc(var(--navbar-height) + var(--space-12)) 0 var(--space-16);
+  overflow: hidden;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.hero__eyebrow-line {
+  width: 36px;
+  height: 1px;
+  background-color: var(--accent-gold);
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 5.2vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+  margin-bottom: var(--space-6);
+}
+
+.hero__lead {
+  font-size: var(--text-base);
+  color: rgba(248, 247, 244, 0.74);
+  max-width: 520px;
+  margin-bottom: var(--space-8);
+  font-weight: 300;
+}
+
+.hero__cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.hero__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-12);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border-dark);
+}
+
+.hero__metric-val {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: var(--text-inverse);
+}
+
+.hero__metric-label {
+  font-size: var(--text-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(248, 247, 244, 0.55);
+}
+
+/* Architectural Hero Card on Right */
+.hero__atelier-card {
+  border: 1px solid var(--border-dark);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.hero__swatch-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-2);
+}
+
+.hero__swatch-tile {
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Editorial Sections */
+.section {
+  padding: var(--space-20) 0;
+}
+
+.section--subtle {
+  background-color: var(--bg-subtle);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.section--dark {
+  background-color: var(--bg-dark);
+  color: var(--text-inverse);
+}
+
+.section__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-6);
+  margin-bottom: var(--space-10);
+  flex-wrap: wrap;
+}
+
+.section__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  font-weight: 400;
+  margin-top: var(--space-2);
+}
+
+/* Collections Grid */
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-4);
+}
+
+.collection-card {
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-base), border-color var(--transition-fast);
+}
+
+.collection-card:hover {
+  border-color: var(--accent-navy);
+  transform: translateY(-3px);
+}
+
+.collection-card__visual {
+  height: 190px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-4);
+  color: var(--text-inverse);
+}
+
+.collection-card__body {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+}
+
+.collection-card__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.collection-card__desc {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.collection-card__footer {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--text-xs);
+}
+
+/* 3-Step Process Strip */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+.process-step {
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-surface);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.process-step__num {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  color: var(--accent-gold);
+  line-height: 1;
+}
+
+.process-step__title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.process-step__desc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/* Dual Feature Split */
+.feature-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+.feature-panel {
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-surface);
+  padding: var(--space-10);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.feature-panel--dark {
+  background-color: var(--bg-dark);
+  border-color: var(--border-dark);
+  color: var(--text-inverse);
+}
+
+/* Catalog Page */
+.catalog-header {
+  padding: var(--space-12) 0 var(--space-8);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.catalog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: var(--space-8);
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  padding-bottom: var(--space-16);
+}
+
+.suit-card {
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.suit-card__banner {
+  height: 220px;
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--text-inverse);
+  position: relative;
+}
+
+.suit-card__body {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.suit-card__title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+}
+
+.suit-card__meta {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.suit-card__price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-light);
+}
+
+@media (max-width: 1120px) {
+  .collections-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero__grid,
+  .process-grid,
+  .feature-split,
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+  .collections-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .collections-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero__metrics {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+}
