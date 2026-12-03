@@ -1,8 +1,8 @@
-/* Editorial Hero */
+/* Editorial Full-Bleed Photographic Hero */
 .hero {
   position: relative;
-  min-height: 92vh;
-  background: linear-gradient(135deg, #12151A 0%, #1C232E 52%, #141619 100%);
+  min-height: 94vh;
+  background-color: #111317;
   color: var(--text-inverse);
   display: flex;
   align-items: center;
@@ -10,7 +10,30 @@
   overflow: hidden;
 }
 
+.hero__bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% 22%;
+  opacity: 0.72;
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 18, 22, 0.92) 0%,
+    rgba(16, 18, 22, 0.68) 48%,
+    rgba(16, 18, 22, 0.25) 100%
+  );
+}
+
 .hero__grid {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   gap: var(--space-12);
@@ -41,7 +64,7 @@
 
 .hero__lead {
   font-size: var(--text-base);
-  color: rgba(248, 247, 244, 0.74);
+  color: rgba(248, 247, 244, 0.84);
   max-width: 520px;
   margin-bottom: var(--space-8);
   font-weight: 300;
@@ -59,7 +82,7 @@
   gap: var(--space-6);
   margin-top: var(--space-12);
   padding-top: var(--space-6);
-  border-top: 1px solid var(--border-dark);
+  border-top: 1px solid rgba(248, 247, 244, 0.18);
 }
 
 .hero__metric-val {
@@ -72,17 +95,18 @@
   font-size: var(--text-micro);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(248, 247, 244, 0.55);
+  color: rgba(248, 247, 244, 0.65);
 }
 
 /* Architectural Hero Card on Right */
 .hero__atelier-card {
-  border: 1px solid var(--border-dark);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
-  padding: var(--space-8);
+  border: 1px solid rgba(248, 247, 244, 0.18);
+  background: rgba(18, 20, 24, 0.72);
+  backdrop-filter: blur(12px);
+  padding: var(--space-6);
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-5);
 }
 
 .hero__swatch-strip {
@@ -93,7 +117,12 @@
 
 .hero__swatch-tile {
   aspect-ratio: 1;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transition: transform var(--transition-fast);
+}
+
+.hero__swatch-tile:hover {
+  transform: scale(1.06);
 }
 
 /* Editorial Sections */
@@ -128,7 +157,7 @@
   margin-top: var(--space-2);
 }
 
-/* Collections Grid */
+/* Collections Grid — Real Editorial Photography */
 .collections-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -141,6 +170,7 @@
   display: flex;
   flex-direction: column;
   transition: transform var(--transition-base), border-color var(--transition-fast);
+  overflow: hidden;
 }
 
 .collection-card:hover {
@@ -149,12 +179,38 @@
 }
 
 .collection-card__visual {
-  height: 190px;
+  height: 290px;
   position: relative;
   display: flex;
   align-items: flex-end;
   padding: var(--space-4);
   color: var(--text-inverse);
+  overflow: hidden;
+}
+
+.collection-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  transition: transform 550ms var(--ease-luxury);
+}
+
+.collection-card:hover .collection-card__img {
+  transform: scale(1.04);
+}
+
+.collection-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 22, 25, 0) 45%, rgba(20, 22, 25, 0.72) 100%);
+}
+
+.collection-card__season {
+  position: relative;
+  z-index: 2;
 }
 
 .collection-card__body {
@@ -187,7 +243,7 @@
   font-size: var(--text-xs);
 }
 
-/* 3-Step Process Strip */
+/* 3-Step Craftsmanship Process Strip */
 .process-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -197,22 +253,39 @@
 .process-step {
   border: 1px solid var(--border-light);
   background-color: var(--bg-surface);
-  padding: var(--space-8);
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  overflow: hidden;
+}
+
+.process-step__media {
+  height: 220px;
+  overflow: hidden;
+}
+
+.process-step__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.process-step__content {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
 .process-step__num {
   font-family: var(--font-display);
-  font-size: 2.25rem;
+  font-size: 1.85rem;
   color: var(--accent-gold);
   line-height: 1;
 }
 
 .process-step__title {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.45rem;
 }
 
 .process-step__desc {
@@ -230,11 +303,29 @@
 .feature-panel {
   border: 1px solid var(--border-light);
   background-color: var(--bg-surface);
-  padding: var(--space-10);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.feature-panel__media {
+  height: 260px;
+  overflow: hidden;
+}
+
+.feature-panel__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.feature-panel__body {
+  padding: var(--space-8);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: var(--space-6);
+  flex: 1;
 }
 
 .feature-panel--dark {
@@ -271,16 +362,56 @@
   background-color: var(--bg-surface);
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 .suit-card__banner {
-  height: 220px;
-  padding: var(--space-5);
+  height: 300px;
+  padding: var(--space-4);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   color: var(--text-inverse);
   position: relative;
+  overflow: hidden;
+}
+
+.suit-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+  transition: transform 550ms var(--ease-luxury);
+}
+
+.suit-card:hover .suit-card__img {
+  transform: scale(1.04);
+}
+
+.suit-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 18, 22, 0.35) 0%, rgba(16, 18, 22, 0.08) 45%, rgba(16, 18, 22, 0.72) 100%);
+}
+
+.suit-card__overlay-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.suit-card__weave-chip {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-round);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
 }
 
 .suit-card__body {

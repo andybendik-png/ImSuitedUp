@@ -17,7 +17,8 @@ const useHashRouting =
   typeof window !== 'undefined' &&
   ((window.location.protocol !== 'http:' && window.location.protocol !== 'https:') ||
     window.location.pathname.endsWith('.html') ||
-    window.location.hostname.endsWith('github.io'));
+    window.location.hostname.endsWith('github.io') ||
+    import.meta.env.BASE_URL !== '/');
 
 export const App: React.FC = () => {
   const Router = useHashRouting ? HashRouter : BrowserRouter;

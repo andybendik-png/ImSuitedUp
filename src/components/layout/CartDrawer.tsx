@@ -4,6 +4,7 @@ import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { getFabricById } from '../../data/fabrics';
 import { formatPrice } from '../../services/pricing';
+import { getFabricSwatchTextureUrl } from '../../three/materials/pbrFabric';
 import type { SuitConfig } from '../../types/configurator';
 import './CartDrawer.css';
 
@@ -78,6 +79,11 @@ export const CartDrawer: React.FC = () => {
                       className="cart-item__swatch"
                       style={{
                         backgroundColor: fabric?.baseColorHex ?? '#1E2A3A',
+                        backgroundImage: fabric
+                          ? `url(${getFabricSwatchTextureUrl(fabric.weave)})`
+                          : undefined,
+                        backgroundSize: 'cover',
+                        backgroundBlendMode: 'multiply',
                       }}
                     />
                     <div className="cart-item__info">

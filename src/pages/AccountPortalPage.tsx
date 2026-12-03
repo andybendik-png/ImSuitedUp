@@ -14,6 +14,7 @@ import { getFabricById } from '../data/fabrics';
 import { getShowroomById } from '../data/showrooms';
 import { downloadBookingIcs } from '../services/availability';
 import { encodeConfigToSpec, formatPrice } from '../services/pricing';
+import { getFabricSwatchTextureUrl } from '../three/materials/pbrFabric';
 import type { OrderStage } from '../types/user';
 import './Portal.css';
 
@@ -135,7 +136,14 @@ export const AccountPortalPage: React.FC = () => {
                       <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
                         <div
                           className="cart-item__swatch"
-                          style={{ backgroundColor: fabric?.baseColorHex ?? '#1E2A3A' }}
+                          style={{
+                            backgroundColor: fabric?.baseColorHex ?? '#1E2A3A',
+                            backgroundImage: fabric
+                              ? `url(${getFabricSwatchTextureUrl(fabric.weave)})`
+                              : undefined,
+                            backgroundSize: 'cover',
+                            backgroundBlendMode: 'multiply',
+                          }}
                         />
                         <div>
                           <span className="micro-label">

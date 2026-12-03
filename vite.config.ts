@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 const isSingleFile = process.env.SINGLEFILE === '1';
 
 export default defineConfig({
-  base: './',
+  base: process.env.GITHUB_PAGES === '1' ? '/ImSuitedUp/' : '/',
   plugins: [react()],
   server: {
     host: '0.0.0.0',

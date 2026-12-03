@@ -1,7 +1,15 @@
 import React from 'react';
 import { MapPin, Clock } from 'lucide-react';
 import { getShowroomById, SHOWROOMS } from '../../data/showrooms';
+import { assetUrl } from '../../utils/assets';
 import type { ShowroomId } from '../../types/booking';
+
+const SHOWROOM_IMAGES: Record<ShowroomId, string> = {
+  cph: 'images/editorial/showroom-cph.jpg',
+  aarhus: 'images/editorial/showroom-aarhus.jpg',
+  oslo: 'images/editorial/showroom-oslo.jpg',
+  stockholm: 'images/editorial/showroom-stockholm.jpg',
+};
 
 interface ShowroomStepProps {
   showroomId: ShowroomId;
@@ -27,7 +35,7 @@ export const ShowroomStep: React.FC<ShowroomStepProps> = ({
             <button
               key={s.id}
               type="button"
-              className={`booking-card ${
+              className={`booking-card booking-card--photo ${
                 showroomId === s.id ? 'booking-card--selected' : ''
               }`}
               onClick={() => {
@@ -35,16 +43,26 @@ export const ShowroomStep: React.FC<ShowroomStepProps> = ({
                 onSelectClothier('any');
               }}
             >
-              <span className="micro-label">{s.country}</span>
-              <span className="booking-card__title">{s.city}</span>
-              <span className="booking-card__sub" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                <MapPin size={12} strokeWidth={1.25} />
-                {s.address}, {s.postalCode}
-              </span>
-              <span className="booking-card__sub" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                <Clock size={12} strokeWidth={1.25} />
-                {s.hoursLabel}
-              </span>
+              <div className="booking-card__media">
+                <img
+                  src={assetUrl(SHOWROOM_IMAGES[s.id])}
+                  alt={`${s.city} Showroom`}
+                  className="booking-card__img"
+                  loading="lazy"
+                />
+              </div>
+              <div className="booking-card__body">
+                <span className="micro-label">{s.country}</span>
+                <span className="booking-card__title">{s.city}</span>
+                <span className="booking-card__sub" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <MapPin size={12} strokeWidth={1.25} />
+                  {s.address}, {s.postalCode}
+                </span>
+                <span className="booking-card__sub" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <Clock size={12} strokeWidth={1.25} />
+                  {s.hoursLabel}
+                </span>
+              </div>
             </button>
           ))}
         </div>

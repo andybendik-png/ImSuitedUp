@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import type { Fabric, SeasonTag } from '../../types/fabric';
 import type { CurrencyCode } from '../../types/configurator';
 import { formatPrice } from '../../services/pricing';
+import { getFabricSwatchTextureUrl } from '../../three/materials/pbrFabric';
 
 interface FabricSelectorProps {
   fabrics: Fabric[];
@@ -87,10 +88,7 @@ export const FabricSelector: React.FC<FabricSelectorProps> = ({
             mode === 'suit'
               ? fabric.baseSuitPriceDkk
               : fabric.baseShirtPriceDkk ?? 1299;
-
-          const bgStyle = fabric.secondaryColorHex
-            ? `repeating-linear-gradient(90deg, ${fabric.baseColorHex} 0px, ${fabric.baseColorHex} 6px, ${fabric.secondaryColorHex} 6px, ${fabric.secondaryColorHex} 7px)`
-            : fabric.baseColorHex;
+          const weaveUrl = getFabricSwatchTextureUrl(fabric.weave);
 
           return (
             <button
@@ -104,7 +102,12 @@ export const FabricSelector: React.FC<FabricSelectorProps> = ({
             >
               <span
                 className="fabric-swatch-card__circle"
-                style={{ background: bgStyle }}
+                style={{
+                  backgroundColor: fabric.baseColorHex,
+                  backgroundImage: `url(${weaveUrl})`,
+                  backgroundSize: 'cover',
+                  backgroundBlendMode: 'multiply',
+                }}
               />
               <span className="fabric-swatch-card__name">{fabric.name}</span>
               <span className="fabric-swatch-card__meta">

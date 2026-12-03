@@ -1,8 +1,9 @@
 import React, { Component, Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { ContactShadows, Environment } from '@react-three/drei';
+import { ContactShadows, Environment, Html } from '@react-three/drei';
 import * as THREE from 'three';
 import type { CameraPreset, ShirtConfig, SuitConfig } from '../types/configurator';
+import { assetUrl } from '../utils/assets';
 import { CameraRig } from './CameraRig';
 import { SuitModel } from './SuitModel';
 import { ShirtModel } from './ShirtModel';
@@ -40,8 +41,8 @@ class SceneErrorBoundary extends Component<
         >
           <p className="micro-label">3D Studio Viewport</p>
           <p style={{ marginTop: '0.5rem', fontSize: '0.875rem' }}>
-            WebGL rendering is unavailable in this browser context. Your garment
-            specifications remain fully active.
+            WebGL rendering is unavailable in this browser. Switch to Real Model
+            View to inspect your suit.
           </p>
         </div>
       );
@@ -50,7 +51,7 @@ class SceneErrorBoundary extends Component<
   }
 }
 
-class EnvironmentFallbackBoundary extends Component<
+class HdriFallbackBoundary extends Component<
   { children: React.ReactNode },
   ErrorBoundaryState
 > {
@@ -65,6 +66,25 @@ class EnvironmentFallbackBoundary extends Component<
     return this.props.children;
   }
 }
+
+const StudioLoader: React.FC = () => (
+  <Html center>
+    <div
+      style={{
+        background: 'rgba(248, 247, 244, 0.94)',
+        border: '1px solid #E2DFD9',
+        padding: '0.75rem 1.25rem',
+        fontSize: '11px',
+        letterSpacing: '0.14em',
+        textTransform: 'uppercase',
+        color: '#181818',
+        whiteSpace: 'nowrap',
+      }}
+    >
+      Loading Sculpted 3D Garment…
+    </div>
+  </Html>
+);
 
 export interface SuitSceneProps {
   mode: 'suit' | 'shirt';
@@ -86,7 +106,7 @@ export const SuitScene: React.FC<SuitSceneProps> = ({
       <Canvas
         shadows
         dpr={[1, 2]}
-        camera={{ position: [0, 1.05, 3.05], fov: 36, near: 0.1, far: 40 }}
+        camera={{ position: [0, 0.85, 2.35], fov: 35, near: 0.1, far: 40 }}
         gl={{
           antialias: true,
           toneMapping: THREE.ACESFilmicToneMapping,
@@ -96,44 +116,48 @@ export const SuitScene: React.FC<SuitSceneProps> = ({
           width: '100%',
           height: '100%',
           background:
-            'radial-gradient(circle at 50% 35%, #FAF9F6 0%, #EFECE6 70%, #E6E2DA 100%)',
+            'radial-gradient(circle at 50% 32%, #FAF9F6 0%, #EFECE6 68%, #E4DFD6 100%)',
         }}
       >
-        <ambientLight intensity={0.42} color="#FAF8F3" />
+        <ambientLight intensity={0.35} color="#FAF8F3" />
 
-        {/* Key Light — Warm-Neutral Tailoring Studio */}
+        {/* Key Softbox Light */}
         <directionalLight
           color="#FFFBF2"
-          intensity={2.2}
-          position={[3, 5, 4]}
+          intensity={1.9}
+          position={[3, 4.5, 4]}
           castShadow
           shadow-mapSize={[1024, 1024]}
           shadow-bias={-0.0004}
         />
 
-        {/* Fill Light — Cool Balanced */}
+        {/* Cool Fill Light */}
         <directionalLight
           color="#DCE6F2"
-          intensity={0.9}
+          intensity={0.75}
           position={[-4, 3, 2]}
         />
 
-        {/* Rim Light — Separates dark wool edges from studio backdrop */}
+        {/* Back Rim Light */}
         <spotLight
           color="#FFFFFF"
-          intensity={1.4}
-          position={[0, 4, -4]}
+          intensity={1.3}
+          position={[0, 3.8, -3.6]}
           angle={0.55}
-          penumbra={0.8}
+          penumbra={0.85}
         />
 
-        <EnvironmentFallbackBoundary>
+        {/* Real Local Scanned 1K Studio Softbox HDRI */}
+        <HdriFallbackBoundary>
           <Suspense fallback={null}>
-            <Environment preset="studio" environmentIntensity={0.4} />
+            <Environment
+              files={assetUrl('hdri/studio.hdr')}
+              environmentIntensity={0.85}
+            />
           </Suspense>
-        </EnvironmentFallbackBoundary>
+        </HdriFallbackBoundary>
 
-        <Suspense fallback={null}>
+        <Suspense fallback={<StudioLoader />}>
           {mode === 'suit' && suitConfig && (
             <SuitModel config={suitConfig} cameraPreset={cameraPreset} />
           )}
@@ -143,11 +167,12 @@ export const SuitScene: React.FC<SuitSceneProps> = ({
         </Suspense>
 
         <ContactShadows
-          position={[0, 0.002, 0]}
-          opacity={0.35}
-          scale={5}
+          position={[0, 0.01, 0]}
+          frames={1}
+          opacity={0.38}
+          scale={4.2}
           blur={2.4}
-          far={2.5}
+          far={2.4}
           color="#1E2024"
         />
 

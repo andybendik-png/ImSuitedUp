@@ -66,6 +66,131 @@
   color: var(--text-secondary);
 }
 
+.viewport-mode-toggle {
+  pointer-events: auto;
+  display: inline-flex;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-light);
+  padding: 3px;
+  gap: 2px;
+}
+
+.viewport-mode-toggle__btn {
+  padding: 0.45rem 0.85rem;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.viewport-mode-toggle__btn--active {
+  background-color: var(--accent-navy);
+  color: var(--text-inverse);
+}
+
+/* 2.5D Real Model Studio View */
+.real-model-view {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 35%, #FAF9F6 0%, #EFECE6 75%, #E5E0D7 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.real-model-view__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.real-model-view__photo {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+}
+
+.real-model-view__tint {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: color;
+  opacity: 0.34;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 32% 52% at 50% 56%, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 80%);
+  -webkit-mask-image: radial-gradient(ellipse 32% 52% at 50% 56%, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 80%);
+}
+
+.real-model-view__macro-card {
+  position: absolute;
+  bottom: 4.5rem;
+  left: var(--space-6);
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-light);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  box-shadow: var(--shadow-md);
+  max-width: calc(100% - 3rem);
+}
+
+.real-model-view__macro-swatch {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-round);
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.real-model-view__macro-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--text-xs);
+}
+
+.real-model-view__lining-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--border-light);
+}
+
+.real-model-view__lining-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-round);
+  border: 1px solid var(--border-strong);
+}
+
+.real-model-view__specs-bar {
+  position: absolute;
+  bottom: var(--space-4);
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(20, 22, 25, 0.88);
+  color: var(--text-inverse);
+  padding: 0.45rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 .viewport-controls {
   position: absolute;
   bottom: var(--space-5);

@@ -11,12 +11,12 @@ interface CameraPresetTarget {
 }
 
 export const CAMERA_PRESETS: Record<CameraPreset, CameraPresetTarget> = {
-  full: { pos: [0, 1.05, 3.05], target: [0, 0.95, 0] },
-  jacket: { pos: [0, 1.32, 1.85], target: [0, 1.28, 0] },
-  lapel: { pos: [0.42, 1.42, 1.08], target: [0.04, 1.38, 0.1] },
-  back: { pos: [0, 1.15, -2.2], target: [0, 1.1, 0] },
-  lining: { pos: [0.18, 1.3, 1.18], target: [0, 1.28, 0.1] },
-  trousers: { pos: [0, 0.58, 2.0], target: [0, 0.55, 0] },
+  full: { pos: [0, 0.85, 2.35], target: [0, 0.72, 0] },
+  jacket: { pos: [0.22, 0.92, 1.72], target: [0, 0.82, 0] },
+  lapel: { pos: [0.34, 1.05, 0.96], target: [0.02, 0.96, 0.08] },
+  back: { pos: [0, 0.86, -2.1], target: [0, 0.76, 0] },
+  lining: { pos: [0.48, 0.88, 1.25], target: [0, 0.82, 0.05] },
+  trousers: { pos: [0, 0.45, 1.65], target: [0, 0.42, 0] },
 };
 
 interface CameraRigProps {
@@ -58,10 +58,10 @@ export const CameraRig: React.FC<CameraRigProps> = ({ preset, presetVersion }) =
       ref={controlsRef}
       makeDefault
       enablePan={false}
-      minDistance={0.85}
-      maxDistance={4.4}
-      minPolarAngle={Math.PI * 0.18}
-      maxPolarAngle={Math.PI * 0.72}
+      minDistance={0.75}
+      maxDistance={3.8}
+      minPolarAngle={Math.PI * 0.16}
+      maxPolarAngle={Math.PI * 0.78}
       dampingFactor={0.08}
       enableDamping
       onStart={() => {

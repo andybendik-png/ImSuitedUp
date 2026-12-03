@@ -5,8 +5,18 @@ import { COLLECTIONS, CURATED_SUITS } from '../data/collections';
 import { getFabricById } from '../data/fabrics';
 import { useApp } from '../context/AppContext';
 import { formatPrice } from '../services/pricing';
+import { assetUrl } from '../utils/assets';
+import { getFabricSwatchTextureUrl } from '../three/materials/pbrFabric';
 import type { CollectionSlug, SeasonTag, WeaveType } from '../types/fabric';
 import './Storefront.css';
+
+const COLLECTION_IMAGES: Record<Exclude<CollectionSlug, 'shirting'>, string> = {
+  twistair: 'images/editorial/col-twistair.jpg',
+  wool2: 'images/editorial/col-wool2.jpg',
+  flannel: 'images/editorial/col-flannel.jpg',
+  linen: 'images/editorial/col-linen.jpg',
+  tuxedo: 'images/editorial/col-tuxedo.jpg',
+};
 
 export const CollectionsPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -180,15 +190,16 @@ export const CollectionsPage: React.FC = () => {
               if (!fabric) return null;
               return (
                 <article key={preset.id} className="suit-card">
-                  <div
-                    className="suit-card__banner"
-                    style={{
-                      background: fabric.secondaryColorHex
-                        ? `linear-gradient(145deg, ${fabric.baseColorHex} 0%, ${fabric.secondaryColorHex} 180%)`
-                        : `linear-gradient(155deg, ${fabric.baseColorHex} 0%, #141619 160%)`,
-                    }}
-                  >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div className="suit-card__banner">
+                    <img
+                      src={assetUrl(COLLECTION_IMAGES[preset.collection])}
+                      alt={preset.title}
+                      className="suit-card__img"
+                      loading="lazy"
+                    />
+                    <div className="suit-card__scrim" />
+
+                    <div className="suit-card__overlay-row">
                       <span className="micro-label micro-label--inverse">
                         {fabric.mill}
                       </span>
@@ -196,10 +207,21 @@ export const CollectionsPage: React.FC = () => {
                         <span className="badge badge--gold">{preset.badge}</span>
                       )}
                     </div>
-                    <div>
+
+                    <div className="suit-card__overlay-row">
                       <span className="micro-label micro-label--inverse">
                         {fabric.weightGsm} GSM · {fabric.weave} · {fabric.season}
                       </span>
+                      <span
+                        className="suit-card__weave-chip"
+                        title={fabric.name}
+                        style={{
+                          backgroundColor: fabric.baseColorHex,
+                          backgroundImage: `url(${getFabricSwatchTextureUrl(fabric.weave)})`,
+                          backgroundSize: 'cover',
+                          backgroundBlendMode: 'multiply',
+                        }}
+                      />
                     </div>
                   </div>
 

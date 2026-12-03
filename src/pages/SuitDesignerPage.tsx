@@ -39,7 +39,9 @@ import { ConfiguratorLayout } from '../components/configurator/ConfiguratorLayou
 import { FabricSelector } from '../components/configurator/FabricSelector';
 import { OptionGrid } from '../components/configurator/OptionGrid';
 import { ViewportControls } from '../components/configurator/ViewportControls';
+import { RealModelView } from '../components/configurator/RealModelView';
 import { SummaryModal, type SummarySpecRow } from '../components/configurator/SummaryModal';
+import { getFabricSwatchTextureUrl } from '../three/materials/pbrFabric';
 
 const SUIT_TABS = [
   { id: 'fabric', label: '1. Fabric' },
@@ -52,9 +54,8 @@ const SUIT_CAMERA_PRESETS: Array<{ id: CameraPreset; label: string }> = [
   { id: 'full', label: 'Full Suit' },
   { id: 'jacket', label: 'Jacket' },
   { id: 'lapel', label: 'Lapel' },
-  { id: 'back', label: 'Back Vents' },
+  { id: 'back', label: 'Back' },
   { id: 'lining', label: 'Lining' },
-  { id: 'trousers', label: 'Trousers' },
 ];
 
 function initSuitConfig(searchParams: URLSearchParams): SuitConfig {
@@ -107,6 +108,7 @@ export const SuitDesignerPage: React.FC = () => {
     initSuitConfig(searchParams)
   );
   const [activeTab, setActiveTab] = useState<string>('fabric');
+  const [viewMode, setViewMode] = useState<'3d' | 'model'>('3d');
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>('full');
   const [presetVersion, setPresetVersion] = useState(0);
   const [summaryOpen, setSummaryOpen] = useState(false);
@@ -128,12 +130,15 @@ export const SuitDesignerPage: React.FC = () => {
     if (tabId === 'fabric') selectCamera('full');
     if (tabId === 'jacket') selectCamera('jacket');
     if (tabId === 'details') selectCamera('lining');
-    if (tabId === 'trousers') selectCamera('trousers');
+    if (tabId === 'trousers') selectCamera('full');
   };
 
   const shareUrl = useMemo(() => {
     const encoded = encodeConfigToSpec(config);
-    return `${window.location.origin}/design/suit?spec=${encoded}`;
+    const isHash = window.location.hostname.endsWith('github.io');
+    return isHash
+      ? `${window.location.origin}${window.location.pathname}#/design/suit?spec=${encoded}`
+      : `${window.location.origin}/design/suit?spec=${encoded}`;
   }, [config]);
 
   const specRows: SummarySpecRow[] = useMemo(
@@ -189,7 +194,12 @@ export const SuitDesignerPage: React.FC = () => {
         <div className="configurator__fabric-pill">
           <span
             className="configurator__fabric-dot"
-            style={{ backgroundColor: fabric.baseColorHex }}
+            style={{
+              backgroundColor: fabric.baseColorHex,
+              backgroundImage: `url(${getFabricSwatchTextureUrl(fabric.weave)})`,
+              backgroundSize: 'cover',
+              backgroundBlendMode: 'multiply',
+            }}
           />
           <div>
             <div className="configurator__fabric-title">{fabric.name}</div>
@@ -198,20 +208,46 @@ export const SuitDesignerPage: React.FC = () => {
             </div>
           </div>
         </div>
+
+        <div className="viewport-mode-toggle" role="group" aria-label="Studio view mode">
+          <button
+            type="button"
+            className={`viewport-mode-toggle__btn ${
+              viewMode === '3d' ? 'viewport-mode-toggle__btn--active' : ''
+            }`}
+            onClick={() => setViewMode('3d')}
+          >
+            3D Sculpted
+          </button>
+          <button
+            type="button"
+            className={`viewport-mode-toggle__btn ${
+              viewMode === 'model' ? 'viewport-mode-toggle__btn--active' : ''
+            }`}
+            onClick={() => setViewMode('model')}
+          >
+            Real Model
+          </button>
+        </div>
       </div>
 
-      <SuitScene
-        mode="suit"
-        suitConfig={config}
-        cameraPreset={cameraPreset}
-        presetVersion={presetVersion}
-      />
-
-      <ViewportControls
-        presets={SUIT_CAMERA_PRESETS}
-        activePreset={cameraPreset}
-        onSelectPreset={selectCamera}
-      />
+      {viewMode === '3d' ? (
+        <>
+          <SuitScene
+            mode="suit"
+            suitConfig={config}
+            cameraPreset={cameraPreset}
+            presetVersion={presetVersion}
+          />
+          <ViewportControls
+            presets={SUIT_CAMERA_PRESETS}
+            activePreset={cameraPreset}
+            onSelectPreset={selectCamera}
+          />
+        </>
+      ) : (
+        <RealModelView config={config} />
+      )}
     </>
   );
 

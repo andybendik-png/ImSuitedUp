@@ -26,6 +26,7 @@ import { FabricSelector } from '../components/configurator/FabricSelector';
 import { OptionGrid } from '../components/configurator/OptionGrid';
 import { ViewportControls } from '../components/configurator/ViewportControls';
 import { SummaryModal, type SummarySpecRow } from '../components/configurator/SummaryModal';
+import { getFabricSwatchTextureUrl } from '../three/materials/pbrFabric';
 
 const SHIRT_TABS = [
   { id: 'fabric', label: '1. Shirting' },
@@ -34,7 +35,7 @@ const SHIRT_TABS = [
 ];
 
 const SHIRT_CAMERA_PRESETS: Array<{ id: CameraPreset; label: string }> = [
-  { id: 'jacket', label: 'Front' },
+  { id: 'full', label: 'Front' },
   { id: 'lapel', label: 'Collar Detail' },
   { id: 'back', label: 'Back' },
 ];
@@ -62,7 +63,7 @@ export const ShirtDesignerPage: React.FC = () => {
     initShirtConfig(searchParams)
   );
   const [activeTab, setActiveTab] = useState('fabric');
-  const [cameraPreset, setCameraPreset] = useState<CameraPreset>('jacket');
+  const [cameraPreset, setCameraPreset] = useState<CameraPreset>('full');
   const [presetVersion, setPresetVersion] = useState(0);
   const [summaryOpen, setSummaryOpen] = useState(false);
 
@@ -80,7 +81,10 @@ export const ShirtDesignerPage: React.FC = () => {
 
   const shareUrl = useMemo(() => {
     const encoded = encodeConfigToSpec(config);
-    return `${window.location.origin}/design/shirt?spec=${encoded}`;
+    const isHash = window.location.hostname.endsWith('github.io');
+    return isHash
+      ? `${window.location.origin}${window.location.pathname}#/design/shirt?spec=${encoded}`
+      : `${window.location.origin}/design/shirt?spec=${encoded}`;
   }, [config]);
 
   const specRows: SummarySpecRow[] = useMemo(
@@ -124,7 +128,12 @@ export const ShirtDesignerPage: React.FC = () => {
         <div className="configurator__fabric-pill">
           <span
             className="configurator__fabric-dot"
-            style={{ backgroundColor: fabric.baseColorHex }}
+            style={{
+              backgroundColor: fabric.baseColorHex,
+              backgroundImage: `url(${getFabricSwatchTextureUrl(fabric.weave)})`,
+              backgroundSize: 'cover',
+              backgroundBlendMode: 'multiply',
+            }}
           />
           <div>
             <div className="configurator__fabric-title">{fabric.name}</div>
